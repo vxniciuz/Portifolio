@@ -1,91 +1,112 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Vinícius Ferreira</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-
-        header {
-            background-color: #333;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        section {
-            padding: 20px;
-            margin: 10px;
-            background-color: white;
-            border-radius: 10px;
-        }
-
-        h2 {
-            color: #333;
-        }
-
-        footer {
-            text-align: center;
-            padding: 10px;
-            background-color: #333;
-            color: white;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio profissional de Vinícius Ferreira — Tecnologia da Informação, redes, programação e suporte." />
+  <title>Vinícius Ferreira | Portfólio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { --bg:#080b12; --panel:#111725; --text:#f4f6fb; --muted:#9ba7bb; --accent:#9b6cff; --cyan:#5ce1e6; --line:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:Manrope,Arial,sans-serif; line-height:1.65; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:-1; background:radial-gradient(circle at 80% 10%,rgba(155,108,255,.13),transparent 30%),radial-gradient(circle at 10% 70%,rgba(92,225,230,.08),transparent 35%); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1100px,92%); margin:auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--line); }
+    .brand { font-weight:800; letter-spacing:-.05em; font-size:1.1rem; } .brand span { color:var(--accent); }
+    .navlinks { display:flex; gap:24px; color:var(--muted); font-size:.85rem; } .navlinks a:hover { color:var(--cyan); }
+    .hero { min-height:80vh; display:grid; grid-template-columns:1.2fr .8fr; gap:45px; align-items:center; padding:75px 0 85px; }
+    .eyebrow { font:500 .8rem 'DM Mono',monospace; color:var(--cyan); text-transform:uppercase; letter-spacing:.12em; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:''; width:26px; height:1px; background:var(--cyan); }
+    h1 { font-size:clamp(3rem,7vw,5.6rem); line-height:1.03; letter-spacing:-.07em; margin:20px 0; }
+    h1 .gradient { background:linear-gradient(100deg,var(--accent),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { max-width:620px; color:var(--muted); font-size:1.06rem; }
+    .actions { display:flex; gap:13px; margin-top:30px; flex-wrap:wrap; }
+    .btn { padding:12px 18px; border-radius:12px; border:1px solid var(--line); font-weight:700; font-size:.9rem; transition:.2s; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#080b12; } .btn:hover { transform:translateY(-3px); }
+    .visual { position:relative; min-height:340px; display:grid; place-items:center; }
+    .orb { width:min(310px,70vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%,#d9c3ff, #8654d9 30%,#28364e 65%,#101624 80%); box-shadow:0 0 70px rgba(155,108,255,.25); position:relative; }
+    .orb:before,.orb:after { content:''; position:absolute; inset:-20px; border:1px solid rgba(92,225,230,.4); border-radius:50%; transform:rotate(-25deg) scaleX(1.3); }
+    .orb:after { inset:-40px; border-color:rgba(155,108,255,.3); transform:rotate(45deg) scaleX(1.15); }
+    .orb-label { position:absolute; bottom:18px; right:0; background:#111725cc; border:1px solid var(--line); backdrop-filter:blur(10px); padding:16px 20px; border-radius:14px; font: .85rem 'DM Mono',monospace; }
+    section { padding:70px 0; } .section-head { margin-bottom:35px; } .section-head h2 { font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.05em; margin-top:10px; } .section-head p { color:var(--muted); margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:linear-gradient(145deg,#131b2b,#0e1420); border:1px solid var(--line); padding:24px; border-radius:18px; transition:.25s; }
+    .card:hover { transform:translateY(-5px); border-color:rgba(155,108,255,.55); }
+    .icon { font-size:1.4rem; margin-bottom:14px; } .card h3 { font-size:1.05rem; margin-bottom:8px; } .card p { color:var(--muted); font-size:.92rem; }
+    .timeline { border-left:1px solid rgba(155,108,255,.5); padding-left:24px; display:grid; gap:22px; }
+    .item { position:relative; } .item:before { content:''; width:10px;height:10px;border-radius:50%; background:var(--accent); position:absolute;left:-30px;top:9px;box-shadow:0 0 12px var(--accent); }
+    .item h3 { font-size:1rem; } .meta { color:var(--cyan); font: .78rem 'DM Mono',monospace; margin:4px 0; } .item p { color:var(--muted); font-size:.9rem; }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; } .tag { padding:9px 13px; border-radius:999px; background:#151d2d; border:1px solid var(--line); color:#dce4f2; font-size:.85rem; }
+    .contact { border:1px solid rgba(155,108,255,.4); border-radius:22px; background:linear-gradient(140deg,rgba(155,108,255,.12),rgba(92,225,230,.05)); padding:35px; display:flex; justify-content:space-between; gap:30px; align-items:center; }
+    .contact h2 { font-size:2rem; letter-spacing:-.04em; } .contact p { color:var(--muted); margin-top:8px; }
+    footer { padding:30px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; gap:20px; }
+    @media(max-width:760px) { .hero { grid-template-columns:1fr; padding:55px 0; } .visual { min-height:280px; } .grid { grid-template-columns:1fr; } .navlinks { gap:12px; font-size:.75rem; } .contact { align-items:flex-start; flex-direction:column; } h1 { font-size:3.5rem; } }
+    @media(max-width:450px) { nav { align-items:flex-start; flex-direction:column; gap:12px; } .navlinks { flex-wrap:wrap; } }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#inicio">VF<span>.</span></a>
+      <div class="navlinks"><a href="#sobre">Sobre</a><a href="#formacao">Formação</a><a href="#experiencia">Experiência</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a></div>
+    </nav>
+    <main>
+      <section class="hero" id="inicio">
+        <div>
+          <div class="eyebrow">Portfólio • Tecnologia &amp; inovação</div>
+          <h1>Vinícius<br/><span class="gradient">Ferreira.</span></h1>
+          <p>Estudante de Tecnologia da Informação, curioso por sistemas, redes e programação. Aprendendo, construindo e buscando transformar conhecimento em soluções.</p>
+          <div class="actions"><a class="btn" href="#formacao">Conheça minha trajetória ↓</a></div>
+        </div>
+        <div class="visual" aria-label="Ilustração abstrata de tecnologia"><div class="orb"></div><div class="orb-label">&lt; tecnologia / futuro &gt;</div></div>
+      </section>
 
-<header>
-    <h1>Vinícius Ferreira</h1>
-</header>
+      <section id="sobre">
+        <div class="section-head"><div class="eyebrow">01 / Sobre mim</div><h2>Explorando o universo da tecnologia.</h2><p>Minha jornada combina aprendizado contínuo, experiência prática e vontade de evoluir profissionalmente.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">⌘</div><h3>Aprendizado contínuo</h3><p>Busco ampliar meus conhecimentos e acompanhar as ferramentas e tecnologias que movimentam o mundo digital.</p></article>
+          <article class="card"><div class="icon">◈</div><h3>Visão técnica</h3><p>Estudo fundamentos de redes, sistemas operacionais, programação e infraestrutura de TI.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Desenvolvimento profissional</h3><p>Valorizo colaboração, comunicação, responsabilidade e iniciativa para enfrentar novos desafios.</p></article>
+        </div>
+      </section>
 
-<section>
-    <h2>Sobre Mim</h2>
-    <p>Tenho 18 anos, sou dedicado, responsável e tenho facilidade em aprender, sou focado na área de tecnologia e sempre querendo evoluir.</p>
-</section>
+      <section id="formacao">
+        <div class="section-head"><div class="eyebrow">02 / Formação</div><h2>Conhecimento em construção.</h2><p>Cursos e certificações que fazem parte da minha trajetória.</p></div>
+        <div class="timeline">
+          <div class="item"><h3>Gestão da Tecnologia da Informação — Fatec</h3><div class="meta">2026 — atualmente · 3º semestre</div><p>Graduação em andamento.</p></div>
+          <div class="item"><h3>Excel Básico IA Generativa — SENAI</h3><div class="meta">Concluído · 2026</div></div>
+          <div class="item"><h3>ServiceNow CSA — SENAI</h3><div class="meta">Concluído · 2026</div></div>
+          <div class="item"><h3>Técnico de Redes em Computadores — SENAI</h3><div class="meta">Concluído · 2025</div></div>
+          <div class="item"><h3>Fundamentos em Programação com Linguagem em Java — SENAI</h3><div class="meta">Concluído · 2024</div></div>
+          <div class="item"><h3>Cisco Certified Network Associate (CCNA) — SENAI</h3><div class="meta">Concluído · 2025</div></div>
+          <div class="item"><h3>Scrum Foundation Professional Certification — SENAI</h3><div class="meta">Concluído · 2024</div></div>
+        </div>
+      </section>
 
-<section>
-    <h2>Formação</h2>
-    <ul>
-        <li>Gestão de TI - Fatec (Início em 2026)</li>
-        <li>Técnico em Redes de Computadores - SENAI</li>
-        <li>Fundamentos em Java - SENAI</li>
-        <li>Certificação CCNA - Cisco</li>
-        <li>Scrum Foundation Professional Certification - SFPC™</li>
-        <li>Operating Systems Basics</li>
-    </ul>
-</section>
+      <section id="experiencia">
+        <div class="section-head"><div class="eyebrow">03 / Experiência</div><h2>Experiência profissional.</h2></div>
+        <div class="timeline">
+          <div class="item"><h3>Aprendiz Qualidade | Santher</h3><div class="meta">Outubro de 2026 — Atualmente</div><p>Atuação como aprendiz na área de Qualidade, desenvolvendo experiência profissional, organização, colaboração e aprendizado sobre processos.</p></div>
+          <div class="item"><h3>Aprendiz Técnico em Redes de Computadores | Eiras</h3><div class="meta">Julho de 2024 — Dezembro de 2025</div><p>Experiência de aprendizagem na área técnica de redes de computadores.</p></div>
+        </div>
+      </section>
 
-<section>
-    <h2>Experiência</h2>
-    <p>Jovem Aprendiz - Técnico em Redes de Computadores | Eiras (2024 - 2025)</p>
-</section>
+      <section id="habilidades">
+        <div class="section-head"><div class="eyebrow">04 / Habilidades</div><h2>Ferramentas &amp; competências.</h2><p>Conhecimentos técnicos e habilidades que venho desenvolvendo.</p></div>
+        <div class="skills">
+          <span class="tag">Trabalho em equipe</span><span class="tag">Aprendizado rápido</span><span class="tag">Boa comunicação</span><span class="tag">Responsabilidade</span><span class="tag">Linux</span><span class="tag">CLI</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">Hardware</span><span class="tag">Pacote Office</span><span class="tag">Redes de computadores</span>
+        </div>
+      </section>
 
-<section>
-    <h2>Habilidades</h2>
-    <ul>
-        <li>Trabalho em equipe</li>
-        <li>Boa comunicação</li>
-        <li>Conhecimentos básicos em Python, Java e HTML</li>
-        <li>Redes de computadores</li>
-        <li>VirtualBox, CLI, Linux e Windows</li>
-    </ul>
-</section>
-
-<section>
-    <h2>Contato</h2>
-    <p>Telefone: (11) 94361-7275</p>
-    <p>Email: vinicius2901ferreira@gmail.com</p>
-    <p>Localização: Bragança Paulista - SP</p>
-</section>
-
-<footer>
-    <p>© 2026 - Vinícius Ferreira</p>
-</footer>
+      <section id="contato">
+        <div class="section-head"><div class="eyebrow">05 / Contato</div><h2>Informações de contato.</h2><p>Estou aberto a oportunidades, conexões e novos desafios.</p></div>
+        <div class="card" style="display:grid;gap:12px;color:var(--muted);font-size:.95rem"><div>☎ &nbsp;(11) 94361-7275</div><div>✉ &nbsp;vinicius2901ferreira@gmail.com</div><div>⌁ &nbsp;vxniciuz.github.io/portfolio/</div></div>
+      </section>
+    </main>
+    <footer><span> 2026 Vinícius Ferreira</span><span></span></footer>
+  </div>
 </body>
 </html>
